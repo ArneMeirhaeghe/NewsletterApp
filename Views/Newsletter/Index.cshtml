@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Subscribe";
+    Layout = "_Layout";
+}
+<section class="hero">
+    <h1>Sign up for our newsletter</h1>
+    <p>Stay updated — no spam, just news.</p>
+    <form id="newsletter-form" class="newsletter-form" novalidate>
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="name@example.com"
+               required autocomplete="email" aria-describedby="email-error" />
+
+        <div id="email-error" class="field-error" aria-live="assertive" role="alert"></div>
+
+        <button type="submit" id="submit-btn">Subscribe</button>
+
+        <div id="form-message" class="form-message" aria-live="polite" role="status"></div>
+    </form>
+
+</section>
+
+<script src="~/js/newsletter.js"></script>

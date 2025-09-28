@@ -1,0 +1,46 @@
+﻿@model List<NewsletterApp.Models.Subscriber>
+@{
+    ViewData["Title"] = "Admin - Subscribers";
+    Layout = "_Layout";
+}
+
+<h1>Subscribers</h1>
+
+<!-- Search form -->
+<form method="get" action="/admin" class="search-form">
+    <input type="text" name="search" value="@ViewBag.Search" placeholder="Search email..." />
+    <button type="submit">Search</button>
+    <a href="/admin" class="reset-link">Reset</a>
+</form>
+
+<!-- CSV export link -->
+<p>
+    <a href="/admin/export" class="export-link">Export as CSV</a>
+</p>
+
+@if (Model.Count == 0)
+{
+    <p>No subscribers found.</p>
+}
+else
+{
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Created At (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var sub in Model)
+            {
+                <tr>
+                    <td>@sub.Id</td>
+                    <td>@sub.Email</td>
+                    <td>@sub.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
